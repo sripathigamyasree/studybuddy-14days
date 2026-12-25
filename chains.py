@@ -34,3 +34,17 @@ if __name__ == "__main__":
     for topic, result in zip(topics, results):
         print(f"\n--- {topic['topic']} ---")
         print(result)
+
+from schemas import FlashcardSet, QuizSet
+
+def make_flashcards(topic):
+    card_maker = llm.with_structured_output(FlashcardSet)
+    return card_maker.invoke(f"Make exactly 5 flashcards about {topic} for a college student.")
+
+def make_quiz(topic):
+    quiz_maker = llm.with_structured_output(QuizSet)
+    result = quiz_maker.invoke(f"Make exactly 3 MCQ questions about {topic}. Each question must have exactly 4 options and correct_index between 0 and 3.")
+    for q in result.questions:
+        assert len(q.options) == 4
+        assert 0 <= q.correct_index <= 3
+    return result
