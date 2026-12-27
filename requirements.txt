@@ -1,4 +1,5 @@
-langchain
+streamlit
+langchain-core
 langchain-groq
 python-dotenv
-langchain-ollama
+pydantic
