@@ -48,3 +48,17 @@ def make_quiz(topic):
         assert len(q.options) == 4
         assert 0 <= q.correct_index <= 3
     return result
+def summarise_docs(docs):
+    # Map: summarise each page, first 6 pages to save API calls
+    page_summaries = []
+    for doc in docs[:6]:
+        prompt = f"Summarise this page in 2 lines:\n\n{doc.page_content[:3000]}"
+        page_summaries.append(llm.invoke(prompt).content)
+
+    # Reduce: combine all page summaries
+    reduce_prompt = (
+        "Combine these page summaries into one final summary "
+        "in 5 bullet points for a student:\n\n"
+        + "\n".join(page_summaries)
+    )
+    return llm.invoke(reduce_prompt).content

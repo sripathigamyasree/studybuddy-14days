@@ -1,5 +1,6 @@
 import streamlit as st
-from chains import explain_chain, make_flashcards
+from chains import explain_chain, make_flashcards,summarise_docs
+from loaders import load_all_notes
 from chat import new_history, chat as chat_fn
 
 st.set_page_config(page_title="StudyBuddy", page_icon="📚")
@@ -14,7 +15,7 @@ with st.sidebar:
         st.session_state.history = new_history()
         st.rerun()
 
-tab1, tab2, tab3 = st.tabs(["💬 Chat", "📖 Explain", "🃏 Flashcards"])
+tab1, tab2, tab3, tab4 = st.tabs(["💬 Chat", "📖 Explain", "🃏 Flashcards","📄Summarise"])
 
 with tab1:
     if "history" not in st.session_state:
@@ -55,3 +56,11 @@ with tab3:
                 back = getattr(card, "back", getattr(card, "answer", ""))
                 with st.expander(f"Card {i}: {front}"):
                     st.write(back)
+with tab4:
+    st.write("Summarise my Photosynthesis PDF notes from data folder.")
+    if st.button("Summarise my notes"):
+        with st.spinner("Reading PDF and summarising..."):
+            docs = load_all_notes()
+            st.write(f"Loaded {len(docs)} pages")
+            summary = summarise_docs(docs)
+            st.markdown(summary)
