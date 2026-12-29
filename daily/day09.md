@@ -1,9 +1,9 @@
 # Day 9 - Split Text and Embeddings
 
 ## Chunking Experiment
-- Chunk size 300: ___ chunks. Very small, context breaks more.
-- Chunk size 1000: ___ chunks. Balanced size.
-- Chunk size 2000: ___ chunks. Very big, search will be less precise.
+- Chunk size 300: 181 chunks. Very small, context breaks more.
+- Chunk size 1000: 61 chunks. Balanced size.
+- Chunk size 2000: 37 chunks. Very big, search will be less precise.
 
 ## My Choice
 I chose chunk_size=1000 and chunk_overlap=200.
