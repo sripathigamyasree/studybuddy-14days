@@ -6,3 +6,4 @@ pydantic
 langchain-community
 pypdf
 beautifulsoup4
+langchain-chroma
