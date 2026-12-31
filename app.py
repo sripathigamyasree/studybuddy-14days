@@ -4,7 +4,7 @@ from loaders import load_all_notes
 from chat import new_history, chat as chat_fn
 
 st.set_page_config(page_title="StudyBuddy", page_icon="📚")
-st.title("📚 StudyBuddy v0.1")
+st.title("📚 StudyBuddy v0.2")
 st.caption("Chat with memory, explain any topic, and make flashcards.")
 
 with st.sidebar:
@@ -64,3 +64,13 @@ with tab4:
             st.write(f"Loaded {len(docs)} pages")
             summary = summarise_docs(docs)
             st.markdown(summary)
+from rag import ask_notes
+
+question = st.text_input("Ask my notes")
+
+if st.button("Ask") and question:
+    answer, sources = ask_notes(question)
+    st.write(answer)
+    with st.expander("Sources"):
+        for s in sources:
+            st.write(s)
