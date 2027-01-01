@@ -1,0 +1,181 @@
+{
+  "name": "Day 12- StudyBuddy n8n",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "1ac9beda-603f-4664-bd81-e2a128fa5186",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Photosynthesis",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "ec39a575-8020-40f3-9ec8-6a8bba0ac70f",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b3438d28-d0d0-4765-aab7-f3661f9c4f30",
+              "name": "topic",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "9cca1f91-3a3a-4c62-a55b-262226a5dd30",
+              "name": "summary",
+              "value": "={{ $json.extract }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        0
+      ],
+      "id": "2cafc424-9372-411a-b1ab-e22cc61a2214",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Explain {{ $json.topic }} in exactly 3 simple bullet points for a student. Use only this summary: {{ $json.summary }}",
+        "messages": {
+          "messageValues": []
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        896,
+        0
+      ],
+      "id": "36dee8c7-9a7e-4de5-a7f7-67d266bc31c9",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        832,
+        208
+      ],
+      "id": "3b7ece34-f634-4113-ae39-25831fda1518",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "2IHb3nYC9N68WZOM",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const text = $input.first().json.text;\n\nreturn text\n  .split('\\n')\n  .filter(line => line.trim().startsWith('-'))\n  .map((line, index) => ({\n    json: {\n      point_number: index + 1,\n      point: line.replace(/^-\\s*/, '').trim()\n    }\n  }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1248,
+        0
+      ],
+      "id": "a5b7c460-2a2e-4607-bf5b-5b7d05a9802d",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8da25faa-4975-4bde-85fa-7ebd0037f7c1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "64525629d0326e9604e0b377315d9c432bb527f4f770dbc30c8344aef87d0932"
+  },
+  "nodeGroups": [],
+  "id": "WenkweJtiEEqxD1f",
+  "tags": []
+}
