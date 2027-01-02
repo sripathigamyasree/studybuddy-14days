@@ -1,0 +1,158 @@
+{
+  "name": "Study Buddy Agent Day13",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3a56505c-13e3-4a81-b9bb-f000f68e88b9",
+      "name": "When chat message received",
+      "webhookId": "ede9a07d-ee68-4abd-909b-f24ba4e0cb41"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are StudyBuddy, a friendly tutor for students.\nExplain topics in simple language with short examples.\nUse the Wikipedia tool when the user asks about a factual topic.\nUse the Calculator tool for any maths calculation. Never calculate in your head.\nRemember what the user is studying and refer back to it.\nKeep answers under 120 words."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "5842474a-0576-4e62-986d-770ef6a66b8e",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        96,
+        208
+      ],
+      "id": "e7c30757-6b9c-409a-ad29-c131410da273",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "2IHb3nYC9N68WZOM",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "ab4a45dd-d293-4866-bdc4-341f1b6d9ad7",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolWikipedia",
+      "typeVersion": 1,
+      "position": [
+        384,
+        208
+      ],
+      "id": "c0f6e95f-3be1-404e-a831-cfc16ffd3272",
+      "name": "Wikipedia"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        480,
+        304
+      ],
+      "id": "d1d9ec0d-e8c7-481f-9cbd-c995d93a2de3",
+      "name": "Calculator"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wikipedia": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "80e78827-a5ea-4282-8e4f-814e01fecd87",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "64525629d0326e9604e0b377315d9c432bb527f4f770dbc30c8344aef87d0932"
+  },
+  "nodeGroups": [],
+  "id": "oG0bROe7bU3DehHA",
+  "tags": []
+}
